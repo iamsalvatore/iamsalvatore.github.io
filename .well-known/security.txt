@@ -1,0 +1,4 @@
+Contact: mailto:salvatore.esp95@gmail.com
+Expires: 2027-07-20T00:00:00.000Z
+Preferred-Languages: en, it
+Canonical: https://iamsalvatore.io/.well-known/security.txt

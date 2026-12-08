@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- CSP: every directive is 'self' or 'none'. The page loads nothing from
+       off-origin and talks to nothing off-origin, so there is no third party
+       to trust and no exception to audit. form-action stays 'none' because
+       the page contains no form at all.
+
+       NOTE: frame-ancestors is deliberately absent. Browsers *ignore* it in a
+       <meta> CSP — it only works as an HTTP header, which GitHub Pages cannot
+       set. Listing it here would look like clickjacking protection while
+       providing none. Restoring it needs an X-Frame-Options: DENY response
+       header, which requires a proxy in front of Pages (e.g. Cloudflare). -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self'; font-src 'self'; script-src 'self'; img-src 'self'; media-src 'self'; connect-src 'self'; form-action 'none'; frame-src 'none'; child-src 'none'; worker-src 'none'; manifest-src 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"/>
+  <meta http-equiv="Permissions-Policy"
+        content="accelerometer=(), attribution-reporting=(), autoplay=(self), bluetooth=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), fullscreen=(self), geolocation=(), gyroscope=(), hid=(), idle-detection=(), interest-cohort=(), join-ad-interest-group=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), serial=(), sync-xhr=(), usb=(), web-share=(), xr-spatial-tracking=()"/>
+  <meta name="referrer" content="no-referrer"/>
+  <meta name="color-scheme" content="dark light"/>
+
+  <title>Salvatore Esposito — Researcher &amp; Engineer</title>
+  <meta name="description" content="Salvatore Esposito is an engineer and researcher working on 3D reconstruction, generative AI including world models, and SLAM, and built the first monocular SLAM pipeline for bronchoscopy. Previously two years at the Microsoft Mixed Reality Lab."/>
+  <link rel="canonical" href="https://iamsalvatore.io/"/>
+
+  <!-- Social sharing -->
+  <meta property="og:type" content="profile"/>
+  <meta property="og:title" content="Salvatore Esposito — Researcher &amp; Engineer"/>
+  <meta property="og:description" content="Engineer and researcher working on 3D reconstruction, generative AI including world models, and SLAM. Built the first monocular SLAM pipeline for bronchoscopy. Previously two years at the Microsoft Mixed Reality Lab."/>
+  <meta property="og:url" content="https://iamsalvatore.io/"/>
+  <meta property="og:image" content="https://iamsalvatore.io/img/avatar.jpg"/>
+
+  <meta name="theme-color" content="#1e2126" media="(prefers-color-scheme: dark)"/>
+  <meta name="theme-color" content="#fafbfc" media="(prefers-color-scheme: light)"/>
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml"/>
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png"/>
+
+  <link rel="stylesheet" href="styles.css"/>
+  <script src="theme-init.js"></script>
+  <script defer src="main.js"></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Salvatore Esposito",
+    "url": "https://iamsalvatore.io/",
+    "image": "https://iamsalvatore.io/img/avatar.jpg",
+    "jobTitle": "Postdoctoral Research Fellow",
+    "worksFor": { "@type": "EducationalOrganization", "name": "University of Edinburgh" },
+    "alumniOf": { "@type": "EducationalOrganization", "name": "University of Edinburgh" },
+    "knowsAbout": ["Robotics", "SLAM", "3D Computer Vision", "Generative AI", "Geometric Deep Learning"],
+    "sameAs": [
+      "https://scholar.google.com/citations?user=pMkWyGIAAAAJ&hl=en",
+      "https://github.com/iamsalvatore",
+      "https://www.linkedin.com/in/salvatore-esposito95/"
+    ]
+  }
+  </script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <nav aria-label="Main">
+        <div class="logo">Salvatore Esposito</div>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#publications">Publications</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="right-icons">
+          <button class="theme-toggle" aria-label="Toggle light and dark theme">
+            <svg class="icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+            <svg class="icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main id="main" class="main-content">
+    <div class="container">
+
+      <!-- BIOGRAPHY -->
+      <section id="home" class="biography">
+        <div class="profile-container">
+          <div class="profile-image">
+            <img src="img/avatar.jpg" alt="Portrait of Salvatore Esposito" width="778" height="593" fetchpriority="high"/>
+          </div>
+          <h1 class="profile-name">Salvatore Esposito</h1>
+          <div class="profile-title">Researcher &amp; Engineer</div>
+          <div class="profile-affiliation">University of Edinburgh</div>
+          <div class="social-icons">
+            <a href="mailto:salvatore.esp95@gmail.com" aria-label="Email" class="email-link">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            </a>
+            <a href="https://scholar.google.com/citations?user=pMkWyGIAAAAJ&amp;hl=en"
+               aria-label="Google Scholar" rel="noopener noreferrer" target="_blank">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+            </a>
+            <a href="https://github.com/iamsalvatore" aria-label="GitHub" rel="me noopener noreferrer" target="_blank">
+              <svg class="icon" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            </a>
+            <a href="https://www.linkedin.com/in/salvatore-esposito95/"
+               aria-label="LinkedIn" rel="noopener noreferrer" target="_blank">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.225 0z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div class="bio-content">
+          <div class="rotating-text-container" aria-hidden="true">
+            <span id="rotating-text" class="rotating-text"></span>
+            <span class="cursor"></span>
+          </div>
+          <p class="bio-text">
+          I'm a researcher and engineer working on 3D reconstruction, generative AI including world models, and SLAM.
+          I built the first monocular SLAM pipeline for bronchoscopy, which maps the lung and tracks the camera inside it from monocular video.
+          The same 3D reconstruction and generative AI work took me through two years at the Microsoft Mixed Reality Lab, building for HoloLens and Microsoft Teams, and my systems infrastructure work at Huawei and quantitative research at American Express added the habit of making things fast.
+          </p>
+
+          <!-- Interests & Education -->
+          <div class="section">
+            <div class="content-grid">
+              <div>
+                <h2 class="section-title">Interests</h2>
+                <div class="interests-tags">
+                  <span class="tag">Robotics and SLAM</span>
+                  <span class="tag">3D Reconstruction</span>
+                  <span class="tag">Generative AI and World Models</span>
+                  <span class="tag">Performance Engineering</span>
+                  <span class="tag">Research to Product</span>
+                </div>
+              </div>
+              <div>
+                <h2 class="section-title">Education</h2>
+                <ul class="education-list">
+                  <li>
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                    <div>
+                      <span class="degree">PhD in Geometric Deep Learning (Biomedical AI CDT)</span>
+                      <span class="institution">University of Edinburgh</span>
+                    </div>
+                  </li>
+                  <li>
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M5 13.18v4L12 21l7-3.82v-4L12 17l-7-3.82zM12 3 1 9l11 6 9-4.91V17h2V9L12 3z"/></svg>
+                    <div>
+                      <span class="degree">MRes in Artificial Intelligence</span>
+                      <span class="institution">University of Edinburgh</span>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFESSIONAL EXPERIENCE -->
+      <section id="experience" class="experience-section">
+        <h2 class="section-title">Professional Experience</h2>
+        <div class="timeline">
+          <!-- UoE Postdoc -->
+          <div class="experience-card reveal">
+            <div class="company-logo">
+              <img src="img/uoe_logo.svg" alt="University of Edinburgh logo" width="30" height="30" loading="lazy"/>
+            </div>
+            <div class="job-title">Postdoctoral Research Fellow</div>
+            <div class="company-name">University of Edinburgh</div>
+            <div class="job-date">2025 – Present</div>
+            <div class="job-location">Edinburgh</div>
+            <div class="job-description">
+              <em>Postdoctoral Research Fellow in Autonomous Robotics Surgery</em>
+              <ul>
+                <li>Built the first monocular SLAM pipeline for bronchoscopy, so a surgical robot can map the airways and localise itself inside the lung from a single camera</li>
+                <li>Built ROOM, the physics-based simulator that generates the photorealistic training data this work depends on, and published it at ICRA 2026</li>
+                <li>Research covers 3D reconstruction, generative AI, and SLAM</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Microsoft -->
+          <div class="experience-card reveal">
+            <div class="company-logo">
+              <img src="img/ms-logo.svg" alt="Microsoft logo" width="30" height="30" loading="lazy"/>
+            </div>
+            <div class="job-title">Research &amp; Development</div>
+            <div class="company-name">Microsoft</div>
+            <div class="job-date">2022 – 2024</div>
+            <div class="job-location">Zurich &amp; Cambridge</div>
+            <div class="job-description">
+              <div><em>Visiting Researcher, Zurich</em> (2022–2024)</div>
+              <ul>
+                <li>Improved the avatars in HoloLens and Microsoft Teams, leading the rework of the HMR 2.0 multimodal transformer pipeline</li>
+                <li>Made avatars move and sound more like the people driving them, by sharpening motion and audio prediction</li>
+              </ul>
+              <div><em>Research Intern, Cambridge</em> (2022)</div>
+              <ul>
+                <li>Produced 3D meshes clean enough to use downstream, with GAN- and NeRF-based generative models; Microsoft released the work as GeoGen</li>
+                <li>Turned noisy renders into high-quality facial meshes, with a neural rendering architecture I designed</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Huawei -->
+          <div class="experience-card reveal">
+            <div class="company-logo">
+              <img src="img/huawei-logo.svg" alt="Huawei logo" width="30" height="30" loading="lazy"/>
+            </div>
+            <div class="job-title">Research Intern</div>
+            <div class="company-name">Huawei</div>
+            <div class="job-date">2023</div>
+            <div class="job-location">Edinburgh</div>
+            <div class="job-description">
+              <div><em>Systems Infrastructure Research</em></div>
+              <ul>
+                <li>Made it possible to size virtual machine fleets to real demand, forecasting CPU utilization with time-series models</li>
+                <li>Designed resource management that allocates capacity ahead of demand</li>
+              </ul>
+              <div><em>Research Intern, Cambridge</em> (2022)</div>
+              <ul>
+                <li>Improved NeRF rendering quality by integrating it with caching</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Amex -->
+          <div class="experience-card reveal">
+            <div class="company-logo">
+              <img src="img/amex-logo.svg" alt="American Express logo" width="30" height="30" loading="lazy"/>
+            </div>
+            <div class="job-title">Quantitative Researcher</div>
+            <div class="company-name">American Express</div>
+            <div class="job-date">2022</div>
+            <div class="job-location">London</div>
+            <div class="job-description">
+              <div><em>Quantitative Analysis</em></div>
+              <ul>
+                <li>Built the financial models behind large-scale analysis, using machine learning and statistical methods</li>
+                <li>Made that analysis run faster, by optimizing its HPC and cloud pipelines</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PUBLICATIONS -->
+      <section id="publications" class="publications-section">
+        <h2 class="section-title">Publications</h2>
+        <div class="publications-header">
+          <p class="publications-note">* Equal contribution</p>
+        </div>
+
+        <!-- Endoluminal SLAM -->
+        <div class="publication-card reveal">
+          <div class="publication-image">
+            <video autoplay muted loop playsinline preload="metadata" width="280" height="200" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture poster="img/real_slam.jpg" aria-label="Endoluminal SLAM monocular reconstruction loop">
+              <source src="img/real_slam.webm" type="video/webm"/>
+              <source src="img/real_slam.mp4"  type="video/mp4"/>
+              <img src="img/real_slam.jpg" alt="Endoluminal SLAM" width="280" height="200"/>
+            </video>
+          </div>
+          <div class="publication-content">
+            <span class="venue-badge">arXiv 2026</span>
+            <h3 class="publication-title">Dense Endoluminal Mapping and Localisation from Monocular Bronchoscopy</h3>
+            <div class="publication-authors"><strong>S Esposito</strong>, M Mattamala, D Rebain, L Zhao, K Dhaliwal, M Khadem, S Ramamoorthy</div>
+            <div class="publication-venue">arXiv preprint arXiv:2610.16570, 2026</div>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2610.16570" rel="noopener noreferrer" target="_blank">Paper</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- ROOM -->
+        <div class="publication-card reveal">
+          <div class="publication-image">
+            <video autoplay muted loop playsinline preload="metadata" width="280" height="200" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture poster="img/room.jpg" aria-label="ROOM bronchoscopy render loop">
+              <source src="img/room.webm" type="video/webm"/>
+              <source src="img/room.mp4"  type="video/mp4"/>
+              <img src="img/room.jpg" alt="ROOM" width="280" height="200"/>
+            </video>
+          </div>
+          <div class="publication-content">
+            <span class="venue-badge">ICRA 2026</span>
+            <h3 class="publication-title">ROOM: A Physics-Based Continuum Robot Simulator for Photorealistic Medical Datasets Generation</h3>
+            <div class="publication-authors"><strong>S Esposito</strong>, M Mattamala, D Rebain, FX Zhang, K Dhaliwal, M Khadem, S Ramamoorthy</div>
+            <div class="publication-venue">IEEE International Conference on Robotics &amp; Automation (ICRA) 2026</div>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2509.13177" rel="noopener noreferrer" target="_blank">Paper</a>
+              <a href="https://github.com/iamsalvatore/room" rel="noopener noreferrer" target="_blank">Code</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- VesselSDF -->
+        <div class="publication-card reveal">
+          <div class="publication-image">
+            <img src="img/vesselsdf.png" alt="VesselSDF vascular reconstruction" width="280" height="200" loading="lazy" decoding="async"/>
+          </div>
+          <div class="publication-content">
+            <span class="venue-badge">MICCAI 2025</span>
+            <h3 class="publication-title">VesselSDF: Distance Field Priors for Vascular Network Reconstruction</h3>
+            <div class="publication-authors"><strong>S Esposito</strong>, D Rebain, A Onken, C Li, O Mac Aodha</div>
+            <div class="publication-venue">International Conference on Medical Image Computing and Computer Assisted Intervention (MICCAI), 2025</div>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2506.16556" rel="noopener noreferrer" target="_blank">Paper</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- CrossSDF -->
+        <div class="publication-card reveal">
+          <div class="publication-image">
+            <video autoplay muted loop playsinline preload="metadata" width="280" height="200" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture poster="img/cross_sdf.jpg" aria-label="CrossSDF thin-structure reconstruction loop">
+              <source src="img/cross_sdf.mp4" type="video/mp4"/>
+              <img src="img/cross_sdf.jpg" alt="CrossSDF" width="280" height="200"/>
+            </video>
+          </div>
+          <div class="publication-content">
+            <span class="venue-badge">CVPR 2025</span>
+            <h3 class="publication-title">CrossSDF: 3D Reconstruction of Thin Structures From Cross-Sections</h3>
+            <div class="publication-authors">T Walker*, <strong>S Esposito*</strong>, D Rebain, A Vaxman, A Onken, C Li, O Mac Aodha</div>
+            <div class="publication-venue">Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2025</div>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2412.04120" rel="noopener noreferrer" target="_blank">Paper</a>
+              <a href="https://github.com/iamsalvatore/cross_sdf" rel="noopener noreferrer" target="_blank">Dataset</a>
+              <a href="https://iamsalvatore.github.io/cross_sdf/" rel="noopener noreferrer" target="_blank">Video</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- GeoGen -->
+        <div class="publication-card reveal">
+          <div class="publication-image">
+            <video autoplay muted loop playsinline preload="metadata" width="280" height="200" controlslist="nodownload nofullscreen noremoteplayback" disablepictureinpicture poster="img/geogen.jpg" aria-label="GeoGen 360° turntable">
+              <source src="img/geogen.mp4" type="video/mp4"/>
+              <img src="img/geogen.jpg" alt="GeoGen" width="280" height="200"/>
+            </video>
+          </div>
+          <div class="publication-content">
+            <span class="venue-badge">CVPR 2024</span>
+            <h3 class="publication-title">GeoGen: Geometry-Aware Generative Modeling via Signed Distance Functions</h3>
+            <div class="publication-authors"><strong>S Esposito</strong>, Q Xu, K Kania, C Hewitt, O Mariotti, L Pelikam, J Valentin, A Dai, C Li, O Mac Aodha</div>
+            <div class="publication-venue">Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR), 2024</div>
+            <div class="publication-links">
+              <a href="https://arxiv.org/abs/2406.04254" rel="noopener noreferrer" target="_blank">Paper</a>
+              <a href="https://github.com/microsoft/GeoGen" rel="noopener noreferrer" target="_blank">Dataset</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AWARDS -->
+      <section id="awards" class="awards-section">
+        <h2 class="section-title">Awards</h2>
+        <div class="award-card reveal">
+          <h3 class="award-title">CDT Doctoral Scholarship in Biomedical AI</h3>
+          <div class="award-org">UKRI</div>
+          <div class="award-date">2020</div>
+        </div>
+      </section>
+
+      <!-- CONTACT -->
+      <section id="contact">
+        <h2 class="section-title">Contact Me</h2>
+        <p class="section-lede">Working on something in robotics, 3D vision, or generative AI? Get in touch.</p>
+        <div class="contact-card reveal">
+          <p class="contact-card-text">
+            Email reaches me fastest.
+          </p>
+          <a class="btn-submit email-link" href="mailto:salvatore.esp95@gmail.com">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            <span>salvatore.esp95@gmail.com</span>
+          </a>
+          <p class="contact-card-note">
+            You can also find me on
+            <a href="https://www.linkedin.com/in/salvatore-esposito95/" rel="noopener noreferrer" target="_blank">LinkedIn</a>
+            and <a href="https://github.com/iamsalvatore" rel="noopener noreferrer" target="_blank">GitHub</a>.
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year">2026</span> Salvatore Esposito</p>
+      <p class="footer-note">No cookies &middot; no trackers &middot; no analytics</p>
+    </div>
+  </footer>
+
+</body>
+</html>
